@@ -1,56 +1,48 @@
-# Welcome to your Expo app 👋
+# TaskApp 🌸
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Мобильное приложение-планер для ведения списка ежедневных задач, личных целей и полезных привычек.
 
-## Get started
+## Постановка проекта
 
-1. Install dependencies
+1. **Идея мобильного ПО:** Простое и удобное приложение-органайзер для планирования дел на день и отслеживания их выполнения.
+2. **Основной функционал:**
+   * Отображение списка актуальных задач на главном экране.
+   * Добавление новых задач через всплывающее окно (`Modal`) с полем ввода текста.
+   * Отметка задачи как выполненной (смена иконки и зачеркивание текста).
+   * Удаление выполненных или ненужных задач.
+3. **Название ПО:** **TaskApp**
 
-   ```bash
-   npm install
-   ```
+---
 
-2. Start the app
+## Первый этап разработки (Начальная страница / ПР № 4)
 
-   ```bash
-   npx expo start
-   ```
+**what to be done (as is / to be):**
 
-In the output, you'll find options to open the app in a
+| Критерий | as is (Что должно быть) | to be (Результат после разработки) |
+| :--- | :--- | :--- |
+| **Открытие экрана** | Должен открываться главный экран приложения. | Настроен файл `src/app/index.tsx`, скрыта стандартная системная шапка, приложение запускается без ошибок. |
+| **Элементы интерфейса** | Должны быть: заголовок, список задач и кнопка добавления. | Добавлена шапка с названием **TaskApp 🌸**, карточки задач и кнопка `+ Добавить задачу` в нежно-розовой палитре. |
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+*(Сюда можно вставить скриншот начальной страницы: `![Главный экран](./screenshots/screen1.png)`)*
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
+## Практическая № 5. Планирование функционала проекта
 
-When you're ready, run:
+**Полный функционал ПО (as is | to be):**
 
-```bash
-npm run reset-project
-```
+| № | Этап / Функция | as is (Требования) | to be (Результаты после разработки) |
+| :--- | :--- | :--- | :--- |
+| **1** | **Главный экран** | Должен открываться основной экран с оформлением, заголовком и списком карточек. | Реализована верстка экрана в пастельно-розовых тонах (`#FFF0F5`), добавлен счетчик общего количества задач. |
+| **2** | **Добавление задач** | Должна быть кнопка создания задачи, открывающая форму ввода текста. | Подключены компоненты `Modal` и `TextInput`. При нажатии «Сохранить» новая задача добавляется в список. |
+| **3** | **Работа со списком** | Пользователь должен иметь возможность отметить задачу выполненной или удалить её. | Реализовано хранение списка через хук `useState`. По нажатию на карточку текст зачеркивается, кнопка `✕` удаляет задачу. |
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+---
 
-### Other setup steps
+## Практическая работа № 6. Реализация функционала
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+В рамках работы проект был доработан по таблице планирования:
+* Подключен хук `useState` для динамического хранения массива задач, состояния модального окна и текста ввода.
+* Реализованы функции добавления (`addTask`), переключения статуса выполнения (`toggleTask`) и удаления (`deleteTask`).
 
-## Learn more
 
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
